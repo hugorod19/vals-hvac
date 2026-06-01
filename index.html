@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Val's Cooling and Heating LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #185FA5;
+      --blue-dark: #042C53;
+      --blue-mid: #378ADD;
+      --blue-light: #E6F1FB;
+      --blue-200: #85B7EB;
+      --navy: #1a2e5a;
+      --red: #A32D2D;
+      --red-dark: #501313;
+      --red-mid: #E24B4A;
+      --red-light: #FCEBEB;
+      --red-200: #F09595;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --bg2: #f8f8f6;
+      --border: rgba(0,0,0,0.1);
+      --serif: 'DM Serif Display', serif;
+      --sans: 'DM Sans', sans-serif;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+    body { font-family: var(--sans); color: var(--text); background: var(--bg); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 40px; border-bottom: 1px solid var(--border);
+      background: var(--bg); position: sticky; top: 0; z-index: 100;
+    }
+    .vals-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .vals-logo-svg { width: 44px; height: 44px; flex-shrink: 0; }
+    .vals-logo-text .name { font-family: var(--serif); font-size: 18px; color: var(--navy); line-height: 1.1; }
+    .vals-logo-text .sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--red-mid) !important; color: white !important;
+      padding: 9px 20px; border-radius: 6px; font-size: 14px; font-weight: 500;
+    }
+    .nav-cta:hover { background: var(--red) !important; }
+
+    /* HERO */
+    .hero-wrapper { max-width: 1100px; margin: 0 auto; }
+    .hero {
+      padding: 64px 40px 56px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-light); color: #0C447C;
+      font-size: 12px; font-weight: 500; padding: 6px 14px;
+      border-radius: 20px; margin-bottom: 20px;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-mid); }
+    h1 { font-family: var(--serif); font-size: 46px; line-height: 1.1; color: var(--navy); margin-bottom: 18px; font-weight: 400; }
+    h1 .warm { color: var(--red-mid); font-style: italic; }
+    h1 .cool { color: var(--blue-mid); font-style: italic; }
+    .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; max-width: 420px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-red {
+      background: var(--red-mid); color: white; padding: 13px 28px;
+      border-radius: 8px; font-size: 15px; font-weight: 500;
+      border: none; cursor: pointer; font-family: var(--sans); text-decoration: none;
+      display: inline-block; transition: background 0.2s;
+    }
+    .btn-red:hover { background: var(--red); }
+    .btn-blue-outline {
+      background: transparent; color: var(--blue); padding: 13px 28px;
+      border-radius: 8px; font-size: 15px; font-weight: 500;
+      border: 1.5px solid var(--blue); cursor: pointer; font-family: var(--sans);
+      text-decoration: none; display: inline-block; transition: background 0.2s;
+    }
+    .btn-blue-outline:hover { background: var(--blue-light); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 40px; }
+    .stat-num { font-family: var(--serif); font-size: 28px; color: var(--navy); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .hero-visual {
+      border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; gap: 14px;
+      border: 1px solid var(--border); background: var(--bg2);
+    }
+    .dual-temp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .temp-card-cold {
+      background: var(--blue-light); border-radius: 12px; padding: 18px 20px;
+      border: 1px solid var(--blue-200);
+    }
+    .temp-card-hot {
+      background: var(--red-light); border-radius: 12px; padding: 18px 20px;
+      border: 1px solid var(--red-200);
+    }
+    .temp-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .temp-label-cold { font-size: 11px; color: #185FA5; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .temp-label-hot { font-size: 11px; color: #A32D2D; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .status-cool {
+      font-size: 11px; background: white; color: #0C447C;
+      border: 1px solid var(--blue-200); padding: 3px 8px; border-radius: 10px; font-weight: 500;
+    }
+    .status-heat {
+      font-size: 11px; background: white; color: #791F1F;
+      border: 1px solid var(--red-200); padding: 3px 8px; border-radius: 10px; font-weight: 500;
+    }
+    .temp-num-cold { font-family: var(--serif); font-size: 42px; color: var(--blue-dark); line-height: 1; }
+    .temp-num-hot { font-family: var(--serif); font-size: 42px; color: var(--red-dark); line-height: 1; }
+    .temp-num-cold sup, .temp-num-hot sup { font-size: 20px; vertical-align: top; margin-top: 6px; display: inline-block; }
+    .temp-sub-cold { font-size: 12px; color: #185FA5; margin-top: 4px; }
+    .temp-sub-hot { font-size: 12px; color: #A32D2D; margin-top: 4px; }
+    .mini-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .mini-card { background: var(--bg); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border); }
+    .mini-icon-blue { font-size: 18px; color: var(--blue); margin-bottom: 5px; }
+    .mini-icon-red { font-size: 18px; color: var(--red-mid); margin-bottom: 5px; }
+    .mini-val { font-size: 16px; font-weight: 500; color: var(--text); }
+    .mini-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 18px 40px; display: flex; align-items: center; justify-content: center;
+      gap: 48px; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* SERVICES */
+    .section { padding: 72px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-tag { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .tag-blue { color: var(--blue); }
+    .tag-red { color: var(--red-mid); }
+    .section-title { font-family: var(--serif); font-size: 36px; color: var(--navy); font-weight: 400; margin-bottom: 10px; }
+    .section-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.7; margin-bottom: 40px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px; cursor: pointer; transition: border-color 0.2s;
+    }
+    .service-card.cold:hover { border-color: var(--blue); }
+    .service-card.hot:hover { border-color: var(--red-mid); }
+    .svc-icon-blue {
+      width: 44px; height: 44px; background: var(--blue-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .svc-icon-blue i { font-size: 22px; color: var(--blue); }
+    .svc-icon-red {
+      width: 44px; height: 44px; background: var(--red-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .svc-icon-red i { font-size: 22px; color: var(--red-mid); }
+    .svc-title { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+    .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .svc-link-blue { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--blue); font-weight: 500; margin-top: 14px; cursor: pointer; text-decoration: none; }
+    .svc-link-red { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--red-mid); font-weight: 500; margin-top: 14px; cursor: pointer; text-decoration: none; }
+
+    /* WHY US */
+    .why-section { background: var(--navy); padding: 72px 40px; }
+    .why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .why-tag { font-size: 12px; font-weight: 500; color: var(--blue-200); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .why-title { font-family: var(--serif); font-size: 36px; color: white; font-weight: 400; margin-bottom: 16px; line-height: 1.2; }
+    .why-title .hot-word { color: #F09595; }
+    .why-sub { font-size: 15px; color: var(--blue-200); line-height: 1.7; margin-bottom: 32px; }
+    .why-list { display: flex; flex-direction: column; gap: 16px; }
+    .why-item { display: flex; align-items: flex-start; gap: 14px; }
+    .why-check-red {
+      width: 28px; height: 28px; background: rgba(226,75,74,0.2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .why-check-red i { font-size: 14px; color: #F09595; }
+    .why-item-text strong { display: block; font-size: 14px; font-weight: 500; color: white; margin-bottom: 2px; }
+    .why-item-text span { font-size: 13px; color: var(--blue-200); }
+    .btn-white {
+      background: white; color: var(--navy); padding: 13px 28px;
+      border-radius: 8px; font-size: 15px; font-weight: 500;
+      border: none; cursor: pointer; margin-top: 32px; display: inline-block;
+      font-family: var(--sans); transition: background 0.2s;
+    }
+    .btn-white:hover { background: var(--blue-light); }
+    .why-right { display: flex; flex-direction: column; gap: 16px; }
+    .review-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 22px 24px;
+    }
+    .stars { display: flex; gap: 3px; margin-bottom: 12px; }
+    .stars i { font-size: 14px; color: #FAC775; }
+    .review-text { font-size: 14px; color: #B5D4F4; line-height: 1.6; margin-bottom: 14px; }
+    .reviewer { display: flex; align-items: center; gap: 10px; }
+    .reviewer-avatar-blue {
+      width: 32px; height: 32px; border-radius: 50%; background: rgba(55,138,221,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 500; color: #85B7EB; flex-shrink: 0;
+    }
+    .reviewer-avatar-red {
+      width: 32px; height: 32px; border-radius: 50%; background: rgba(226,75,74,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 500; color: #F09595; flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 13px; font-weight: 500; color: white; }
+    .reviewer-loc { font-size: 12px; color: #B5D4F4; }
+
+    /* PROCESS */
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .process-step { padding: 28px 24px; border-right: 1px solid var(--border); }
+    .process-step:last-child { border-right: none; }
+    .step-num-blue { font-family: var(--serif); font-size: 36px; color: var(--blue-light); font-weight: 400; margin-bottom: 12px; }
+    .step-num-red { font-family: var(--serif); font-size: 36px; color: var(--red-light); font-weight: 400; margin-bottom: 12px; }
+    .step-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact-section { background: var(--bg2); border-top: 1px solid var(--border); padding: 72px 40px; }
+    .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact-form { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    .form-title { font-size: 18px; font-weight: 500; color: var(--text); margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-field label { font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      font-size: 14px; padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg2);
+      color: var(--text); font-family: var(--sans); width: 100%;
+      transition: border-color 0.2s; outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--blue); }
+    .form-field textarea { height: 80px; resize: vertical; }
+    .submit-btn {
+      width: 100%; background: var(--red-mid); color: white; padding: 13px;
+      border-radius: 8px; font-size: 15px; font-weight: 500;
+      border: none; cursor: pointer; margin-top: 4px; font-family: var(--sans);
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--red); }
+    .contact-info-title { font-family: var(--serif); font-size: 32px; color: var(--navy); font-weight: 400; margin-bottom: 12px; }
+    .contact-info-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+    .ci-icon-blue {
+      width: 40px; height: 40px; background: var(--blue-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ci-icon-blue i { font-size: 18px; color: var(--blue); }
+    .ci-label { font-size: 12px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
+    .ci-val { font-size: 15px; color: var(--text); font-weight: 500; }
+    .emergency-banner {
+      margin-top: 28px; background: var(--red-light);
+      border: 1px solid var(--red-200); border-radius: 12px;
+      padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .emergency-banner i { font-size: 20px; color: var(--red-mid); }
+    .emerg-title { font-size: 14px; font-weight: 500; color: #791F1F; }
+    .emerg-sub { font-size: 12px; color: var(--red); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); padding: 32px 40px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .footer-logo-text .name { font-family: var(--serif); font-size: 16px; color: white; line-height: 1.1; }
+    .footer-logo-text .sub { font-size: 11px; color: #85B7EB; }
+    .footer-copy { font-size: 13px; color: #B5D4F4; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: #B5D4F4; text-decoration: none; }
+    .footer-links a:hover { color: white; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .section { padding: 48px 20px; }
+      .trust-bar { gap: 20px; padding: 16px 20px; }
+      .mini-cards { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+      h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="vals-logo">
+    <svg class="vals-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+      <rect x="47" y="17" width="6" height="9" rx="1" fill="#E24B4A"/>
+      <rect x="47" y="74" width="6" height="9" rx="1" fill="#E24B4A"/>
+      <rect x="17" y="47" width="9" height="6" rx="1" fill="#E24B4A"/>
+      <rect x="74" y="47" width="9" height="6" rx="1" fill="#E24B4A"/>
+      <path d="M30 14 A38 38 0 0 0 14 30" fill="none" stroke="#378ADD" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="14,30 8,18 22,22" fill="#378ADD"/>
+      <path d="M70 86 A38 38 0 0 0 86 70" fill="none" stroke="#378ADD" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="86,70 92,82 78,78" fill="#378ADD"/>
+      <path d="M86 30 A38 38 0 0 0 70 14" fill="none" stroke="#E24B4A" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="70,14 82,8 78,22" fill="#E24B4A"/>
+      <path d="M14 70 A38 38 0 0 0 30 86" fill="none" stroke="#E24B4A" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="30,86 18,92 22,78" fill="#E24B4A"/>
+    </svg>
+    <div class="vals-logo-text">
+      <div class="name">Val's</div>
+      <div class="sub">Cooling and Heating LLC</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="nav-cta">Get a Free Quote</a>
+  </div>
+</nav>
+
+<div class="hero-wrapper">
+  <div class="hero">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Licensed &amp; Insured — Serving Greater Houston</div>
+      <h1>Every season, <span class="cool">perfectly cool</span> or <span class="warm">perfectly warm</span></h1>
+      <p class="hero-sub">Val's Cooling and Heating LLC delivers fast, reliable HVAC service — from emergency repairs to full system installations. Done right, every time.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-red">Schedule Service</a>
+        <a href="tel:7135550182" class="btn-blue-outline">Call Us Now</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">18+</div><div class="stat-label">Years in service</div></div>
+        <div><div class="stat-num">4,800+</div><div class="stat-label">Jobs completed</div></div>
+        <div><div class="stat-num">4.9★</div><div class="stat-label">Average rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dual-temp">
+        <div class="temp-card-cold">
+          <div class="temp-top">
+            <span class="temp-label-cold"><i class="ti ti-snowflake"></i> Cooling</span>
+            <span class="status-cool">● On</span>
+          </div>
+          <div class="temp-num-cold">68<sup>°F</sup></div>
+          <div class="temp-sub-cold">Set point active</div>
+        </div>
+        <div class="temp-card-hot">
+          <div class="temp-top">
+            <span class="temp-label-hot"><i class="ti ti-flame"></i> Heating</span>
+            <span class="status-heat">● Standby</span>
+          </div>
+          <div class="temp-num-hot">72<sup>°F</sup></div>
+          <div class="temp-sub-hot">Winter set point</div>
+        </div>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card">
+          <div class="mini-icon-blue"><i class="ti ti-droplet"></i></div>
+          <div class="mini-val">48%</div>
+          <div class="mini-lbl">Humidity</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon-blue"><i class="ti ti-wind"></i></div>
+          <div class="mini-val">Good</div>
+          <div class="mini-lbl">Air quality</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon-red"><i class="ti ti-filter"></i></div>
+          <div class="mini-val">12 days</div>
+          <div class="mini-lbl">Filter life</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon-red"><i class="ti ti-calendar-check"></i></div>
+          <div class="mini-val">Oct 14</div>
+          <div class="mini-lbl">Tune-up</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item"><i class="ti ti-award" style="color:#185FA5;font-size:16px"></i> NATE Certified Technicians</div>
+  <div class="trust-item"><i class="ti ti-clock-24" style="color:#E24B4A;font-size:16px"></i> 24/7 Emergency Service</div>
+  <div class="trust-item"><i class="ti ti-shield-check" style="color:#185FA5;font-size:16px"></i> 100% Satisfaction Guarantee</div>
+  <div class="trust-item"><i class="ti ti-credit-card" style="color:#E24B4A;font-size:16px"></i> Financing Available</div>
+</div>
+
+<div class="section" id="services">
+  <div class="section-tag tag-blue">What we do</div>
+  <div class="section-title">Full-service cooling &amp; heating solutions</div>
+  <p class="section-sub">Whether it's a summer breakdown or a winter emergency, Val's certified technicians handle it all.</p>
+  <div class="services-grid">
+    <div class="service-card cold">
+      <div class="svc-icon-blue"><i class="ti ti-snowflake"></i></div>
+      <div class="svc-title">AC Repair &amp; Installation</div>
+      <div class="svc-desc">Fast diagnostics and repairs for all major brands. New system installs with efficiency ratings up to 20+ SEER.</div>
+      <a href="#contact" class="svc-link-blue">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="service-card hot">
+      <div class="svc-icon-red"><i class="ti ti-flame"></i></div>
+      <div class="svc-title">Heating &amp; Furnace</div>
+      <div class="svc-desc">Gas, electric, and heat pump systems serviced and installed. Emergency heating repair available year-round.</div>
+      <a href="#contact" class="svc-link-red">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="service-card cold">
+      <div class="svc-icon-blue"><i class="ti ti-wind"></i></div>
+      <div class="svc-title">Indoor Air Quality</div>
+      <div class="svc-desc">Whole-home air purifiers, UV germicidal lights, humidifiers, dehumidifiers, and HEPA filtration systems.</div>
+      <a href="#contact" class="svc-link-blue">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="service-card hot">
+      <div class="svc-icon-red"><i class="ti ti-tool"></i></div>
+      <div class="svc-title">Preventive Maintenance</div>
+      <div class="svc-desc">Seasonal tune-ups and Val's annual comfort plan keep your system running at peak performance all year.</div>
+      <a href="#contact" class="svc-link-red">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="service-card cold">
+      <div class="svc-icon-blue"><i class="ti ti-cpu"></i></div>
+      <div class="svc-title">Smart Thermostats</div>
+      <div class="svc-desc">Nest, Ecobee, and Honeywell installations and programming — reduce energy bills by up to 23%.</div>
+      <a href="#contact" class="svc-link-blue">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="service-card hot">
+      <div class="svc-icon-red"><i class="ti ti-building"></i></div>
+      <div class="svc-title">Commercial HVAC</div>
+      <div class="svc-desc">Rooftop units, VAV systems, and commercial retrofits for offices, restaurants, and retail spaces.</div>
+      <a href="#contact" class="svc-link-red">Learn more <i class="ti ti-arrow-right"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="why-section" id="about">
+  <div class="why-inner">
+    <div>
+      <div class="why-tag">Why Val's</div>
+      <div class="why-title">Houston's most trusted <span class="hot-word">cooling &amp; heating</span> team</div>
+      <p class="why-sub">Val's has built its reputation one satisfied customer at a time — with honest pricing, skilled technicians, and service that's there when you need it most.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-check-red"><i class="ti ti-check"></i></div>
+          <div class="why-item-text"><strong>Same-day availability</strong><span>Most service calls completed within 4 hours of booking</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check-red"><i class="ti ti-check"></i></div>
+          <div class="why-item-text"><strong>Upfront, flat-rate pricing</strong><span>No surprises — you'll know the cost before any work begins</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check-red"><i class="ti ti-check"></i></div>
+          <div class="why-item-text"><strong>Background-checked technicians</strong><span>Every tech is vetted, licensed, and NATE certified</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check-red"><i class="ti ti-check"></i></div>
+          <div class="why-item-text"><strong>Parts &amp; labor warranty</strong><span>2-year workmanship warranty on all installations</span></div>
+        </div>
+      </div>
+      <button class="btn-white">See all reviews</button>
+    </div>
+    <div class="why-right">
+      <div class="review-card">
+        <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+        <div class="review-text">"AC went out on a Sunday in July. Val's had a tech at my door within 3 hours. Fixed it fast and the price was fair. These guys are the real deal."</div>
+        <div class="reviewer"><div class="reviewer-avatar-blue">MR</div><div><div class="reviewer-name">Marcus R.</div><div class="reviewer-loc">Katy, TX</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+        <div class="review-text">"Full system replacement — Val's team walked me through every option, no pressure. Install was clean and they left the house spotless. Highly recommend."</div>
+        <div class="reviewer"><div class="reviewer-avatar-red">SL</div><div><div class="reviewer-name">Sandra L.</div><div class="reviewer-loc">Sugar Land, TX</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="process">
+  <div class="section-tag tag-red">How it works</div>
+  <div class="section-title">Val's service in four simple steps</div>
+  <p class="section-sub" style="margin-bottom: 32px;">Getting your system fixed or installed has never been easier.</p>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num-blue">01</div>
+      <div class="step-title">Book online or call</div>
+      <div class="step-desc">Schedule at your convenience — online, by phone, or via text. Same-day slots often available.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num-red">02</div>
+      <div class="step-title">Val's team diagnoses</div>
+      <div class="step-desc">A certified technician arrives on time, inspects your system, and provides a full written assessment.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num-blue">03</div>
+      <div class="step-title">You approve the work</div>
+      <div class="step-desc">We explain your options clearly with flat-rate pricing. No work begins without your go-ahead.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num-red">04</div>
+      <div class="step-title">Stay comfortable</div>
+      <div class="step-desc">We complete the job, walk you through the work, and follow up to make sure everything's perfect.</div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-info-title">Ready to work with Val's?</div>
+      <p class="contact-info-sub">Reach out for a free estimate or to schedule service. Val's Cooling and Heating LLC is available around the clock for emergencies.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="ci-icon-blue"><i class="ti ti-phone"></i></div>
+          <div><div class="ci-label">Phone</div><div class="ci-val">(713) 555-0182</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon-blue"><i class="ti ti-mail"></i></div>
+          <div><div class="ci-label">Email</div><div class="ci-val">service@valscoolingandheating.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon-blue"><i class="ti ti-map-pin"></i></div>
+          <div><div class="ci-label">Service area</div><div class="ci-val">Houston metro, Katy, Sugar Land, The Woodlands</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon-blue"><i class="ti ti-clock"></i></div>
+          <div><div class="ci-label">Hours</div><div class="ci-val">Mon–Fri 7am–7pm · Sat 8am–5pm · 24/7 Emergency</div></div>
+        </div>
+      </div>
+      <div class="emergency-banner">
+        <i class="ti ti-alert-triangle"></i>
+        <div>
+          <div class="emerg-title">24/7 Emergency Service Available</div>
+          <div class="emerg-sub">AC out in the middle of the night? Val's is always on call.</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Request a free quote from Val's</div>
+      <div class="form-row">
+        <div class="form-field"><label>First name</label><input type="text" placeholder="James" /></div>
+        <div class="form-field"><label>Last name</label><input type="text" placeholder="Wilson" /></div>
+      </div>
+      <div class="form-field"><label>Phone</label><input type="tel" placeholder="(713) 555-0000" /></div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="you@email.com" /></div>
+      <div class="form-field">
+        <label>Service needed</label>
+        <select>
+          <option>AC repair</option>
+          <option>AC installation</option>
+          <option>Heating repair</option>
+          <option>Heating installation</option>
+          <option>Air quality system</option>
+          <option>Maintenance / tune-up</option>
+          <option>Smart thermostat</option>
+          <option>Commercial HVAC</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Message</label><textarea placeholder="Describe the issue or what you need..."></textarea></div>
+      <button class="submit-btn" onclick="alert('Thank you! Val\'s team will be in touch shortly.')">Send request to Val's →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="#" class="footer-logo">
+    <svg class="vals-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+      <circle cx="50" cy="50" r="24" fill="none" stroke="#E24B4A" stroke-width="3.5"/>
+      <rect x="47" y="17" width="6" height="9" rx="1" fill="#E24B4A"/>
+      <rect x="47" y="74" width="6" height="9" rx="1" fill="#E24B4A"/>
+      <rect x="17" y="47" width="9" height="6" rx="1" fill="#E24B4A"/>
+      <rect x="74" y="47" width="9" height="6" rx="1" fill="#E24B4A"/>
+      <path d="M30 14 A38 38 0 0 0 14 30" fill="none" stroke="#85B7EB" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="14,30 8,18 22,22" fill="#85B7EB"/>
+      <path d="M70 86 A38 38 0 0 0 86 70" fill="none" stroke="#85B7EB" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="86,70 92,82 78,78" fill="#85B7EB"/>
+      <path d="M86 30 A38 38 0 0 0 70 14" fill="none" stroke="#F09595" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="70,14 82,8 78,22" fill="#F09595"/>
+      <path d="M14 70 A38 38 0 0 0 30 86" fill="none" stroke="#F09595" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="30,86 18,92 22,78" fill="#F09595"/>
+    </svg>
+    <div class="vals-logo-text footer-logo-text">
+      <div class="name">Val's Cooling and Heating LLC</div>
+      <div class="sub">© 2026 All rights reserved</div>
+    </div>
+  </a>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Sitemap</a>
+  </div>
+</footer>
+
+</body>
+</html>
